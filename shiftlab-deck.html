@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>shiftlab. — Pitch Deck</title>
+    <meta name="description" content="shiftlab. pitch deck for Jayden John Jacob / Menorah." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700;900&family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0a0e17;
+        --text: #f4f6f9;
+        --muted: #a8b4c3;
+        --brand: #60e7cf;
+        --brand-2: #4f8cff;
+        --line: rgba(168, 180, 195, 0.15);
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      html, body {
+        font-family: 'Be Vietnam Pro', -apple-system, sans-serif;
+        background: #070b11;
+        color: var(--text);
+        overflow-x: hidden;
+      }
+
+      .deck { width: 100vw; }
+
+      .slide {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(2rem, 5vw, 5rem) clamp(1.5rem, 6vw, 8rem);
+        border-bottom: 1px solid var(--line);
+        position: relative;
+      }
+
+      .slide::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 20% 20%, rgba(96,231,207,0.06) 0%, transparent 50%),
+          radial-gradient(circle at 80% 80%, rgba(79,140,255,0.04) 0%, transparent 50%);
+        pointer-events: none;
+      }
+
+      .slide-inner {
+        max-width: 1000px;
+        width: 100%;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--brand);
+        font-size: 0.72rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        font-family: 'Be Vietnam Pro', sans-serif;
+      }
+
+      h1, h2, h3 {
+        font-family: 'Be Vietnam Pro', sans-serif;
+        font-weight: 900;
+        line-height: 1.05;
+      }
+
+      h1 {
+        font-size: clamp(2.5rem, 7vw, 6rem);
+        max-width: 14ch;
+      }
+
+      h2 {
+        font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+        max-width: 20ch;
+        line-height: 1.15;
+      }
+
+      .slide p {
+        color: var(--muted);
+        font-size: clamp(1rem, 1.8vw, 1.25rem);
+        line-height: 1.7;
+        max-width: 58ch;
+        margin-top: 1.2rem;
+      }
+
+      .serif {
+        font-family: 'DM Serif Display', Georgia, serif;
+        font-style: italic;
+        color: var(--brand);
+        font-weight: 400;
+      }
+
+      .logo {
+        font-family: 'Be Vietnam Pro', sans-serif;
+        font-weight: 900;
+        font-size: 1.3rem;
+        letter-spacing: 0.04em;
+        color: var(--brand);
+        margin-bottom: 3rem;
+      }
+
+      /* Slide 1: Cover */
+      .slide.cover h1 span {
+        color: var(--muted);
+        display: block;
+        font-size: 0.45em;
+        font-weight: 400;
+        letter-spacing: 0.04em;
+        margin-top: 0.3em;
+      }
+
+      /* Slide 2: Problem */
+      .problem-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.2rem;
+        margin-top: 2rem;
+      }
+
+      .problem-card {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 1.5rem;
+        background: rgba(15,25,40,0.7);
+      }
+
+      .problem-card h3 {
+        font-size: 1rem;
+        margin-bottom: 0.6rem;
+        color: var(--brand);
+      }
+
+      .problem-card p {
+        font-size: 0.9rem;
+        margin: 0;
+        max-width: none;
+      }
+
+      /* Slide 3: Solution */
+      .solution-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.2rem;
+        margin-top: 2rem;
+      }
+
+      .solution-card {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 1.5rem;
+        background: rgba(15,25,40,0.7);
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+
+      .solution-num {
+        width: 2.2rem;
+        height: 2.2rem;
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        font-size: 0.8rem;
+        background: rgba(96,231,207,0.15);
+        border: 1px solid rgba(96,231,207,0.4);
+        color: var(--brand);
+        flex-shrink: 0;
+      }
+
+      .solution-card h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+      .solution-card p { font-size: 0.88rem; margin: 0; max-width: none; }
+
+      /* Slide 4: Pricing */
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.2rem;
+        margin-top: 2rem;
+      }
+
+      .price-card {
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 1.8rem;
+        background: rgba(15,25,40,0.7);
+        text-align: center;
+        position: relative;
+      }
+
+      .price-card.featured {
+        border-color: rgba(96,231,207,0.6);
+        background: linear-gradient(155deg, rgba(96,231,207,0.12), rgba(79,140,255,0.08));
+        transform: translateY(-8px);
+      }
+
+      .badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        background: #ff9d66;
+        color: #08111c;
+        padding: 0.3rem 0.6rem;
+        border-radius: 999px;
+        font-weight: 700;
+      }
+
+      .tier { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+      .price { font-size: 2.4rem; font-weight: 900; font-family: 'Be Vietnam Pro', sans-serif; margin: 0.5rem 0; }
+      .price-card.featured .price { background: linear-gradient(135deg, var(--brand), var(--brand-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+      .duration { color: var(--muted); font-size: 0.88rem; margin-bottom: 1.2rem; }
+      .price-card ul { list-style: none; text-align: left; display: grid; gap: 0.5rem; }
+      .price-card li { color: var(--muted); font-size: 0.88rem; padding-left: 1rem; position: relative; }
+      .price-card li::before { content: '✦'; position: absolute; left: 0; color: var(--brand); font-size: 0.7rem; }
+
+      /* Slide 5: CTA */
+      .cta-box {
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: clamp(2rem, 4vw, 3.5rem);
+        background: linear-gradient(155deg, rgba(96,231,207,0.08), rgba(79,140,255,0.05));
+        text-align: center;
+        margin-top: 1rem;
+      }
+
+      .cta-box h2 { max-width: none; margin-bottom: 1rem; }
+      .cta-box p { max-width: 50ch; margin: 0 auto 2rem; }
+
+      .btn {
+        display: inline-block;
+        padding: 1rem 2.2rem;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.95rem;
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        color: #08111c;
+        box-shadow: 0 12px 36px rgba(96,231,207,0.3);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 44px rgba(96,231,207,0.45); }
+
+      .trust-line {
+        margin-top: 1.5rem;
+        font-size: 0.82rem;
+        color: var(--muted);
+        opacity: 0.7;
+      }
+
+      /* Slide 6: Footer */
+      .slide.footer-slide {
+        min-height: 40vh;
+        justify-content: flex-end;
+        border-bottom: none;
+      }
+
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .footer-content p { font-size: 0.8rem; color: var(--muted); opacity: 0.6; margin: 0; }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .problem-grid, .pricing-grid { grid-template-columns: 1fr; }
+        .solution-grid { grid-template-columns: 1fr; }
+        .price-card.featured { transform: translateY(0); }
+      }
+
+      /* Reveal animation */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+      }
+      .reveal.visible { opacity: 1; transform: translateY(0); }
+    </style>
+  </head>
+  <body>
+    <div class="deck">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide cover">
+        <div class="slide-inner">
+          <div class="logo">shiftlab.</div>
+          <p class="eyebrow reveal">Prepared for Jayden John Jacob</p>
+          <h1 class="reveal">
+            AI Infrastructure<br />
+            <span>for Menorah.</span>
+          </h1>
+          <p class="reveal">
+            Replacing manual operations with systems that scale — in weeks, not months.
+          </p>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: THE PROBLEM -->
+      <section class="slide">
+        <div class="slide-inner">
+          <p class="eyebrow reveal">The Problem</p>
+          <h2 class="reveal">
+            Mental health at scale<br />
+            <span class="serif">shouldn't mean</span><br />
+            losing the human touch.
+          </h2>
+          <div class="problem-grid">
+            <div class="problem-card reveal">
+              <h3>01 / Trust-Sensitive</h3>
+              <p>Mental health communication needs fast, careful ops. One delayed response can mean everything.</p>
+            </div>
+            <div class="problem-card reveal">
+              <h3>02 / Founder Bottleneck</h3>
+              <p>Manual follow-ups and admin work are capping Menorah's growth potential every single day.</p>
+            </div>
+            <div class="problem-card reveal">
+              <h3>03 / Fragmented Systems</h3>
+              <p>Intake, support, outreach, and reporting live in different tools. No single source of truth.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: THE SOLUTION -->
+      <section class="slide">
+        <div class="slide-inner">
+          <p class="eyebrow reveal">The Solution</p>
+          <h2 class="reveal">
+            Phase 1 Build<br />
+            <span class="serif">4–6 weeks to live systems.</span>
+          </h2>
+          <div class="solution-grid">
+            <div class="solution-card reveal">
+              <span class="solution-num">01</span>
+              <div>
+                <h3>Intake + Lead Routing</h3>
+                <p>Capture inbound from forms, DMs, and events. Auto-qualify and route to the right owner instantly.</p>
+              </div>
+            </div>
+            <div class="solution-card reveal">
+              <span class="solution-num">02</span>
+              <div>
+                <h3>Support Triage System</h3>
+                <p>Classify conversations by urgency, assign queue priority, and track response SLAs automatically.</p>
+              </div>
+            </div>
+            <div class="solution-card reveal">
+              <span class="solution-num">03</span>
+              <div>
+                <h3>Content Repurposing Pipeline</h3>
+                <p>Convert founder updates into platform-ready drafts for Instagram, LinkedIn, and community channels.</p>
+              </div>
+            </div>
+            <div class="solution-card reveal">
+              <span class="solution-num">04</span>
+              <div>
+                <h3>Executive Ops Dashboard</h3>
+                <p>Single source of truth for lead velocity, support load, response quality, and weekly targets.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: PRICING -->
+      <section class="slide">
+        <div class="slide-inner">
+          <p class="eyebrow reveal">Engagement Model</p>
+          <h2 class="reveal">
+            Clear scope.<br />
+            <span class="serif">Clear pricing. Clear momentum.</span>
+          </h2>
+          <div class="pricing-grid">
+            <div class="price-card reveal">
+              <p class="tier">Shift Starter</p>
+              <p class="price">$1,500</p>
+              <p class="duration">5 days</p>
+              <ul>
+                <li>AI ops audit</li>
+                <li>Priority matrix</li>
+                <li>90-day roadmap</li>
+              </ul>
+            </div>
+            <div class="price-card featured reveal">
+              <p class="badge">Recommended</p>
+              <p class="tier">Shift Build</p>
+              <p class="price">$10,000</p>
+              <p class="duration">4–6 weeks</p>
+              <ul>
+                <li>Full infrastructure build</li>
+                <li>n8n + API integrations</li>
+                <li>Team training & handoff</li>
+              </ul>
+            </div>
+            <div class="price-card reveal">
+              <p class="tier">Shift Operate</p>
+              <p class="price">$2,500/mo</p>
+              <p class="duration">Ongoing</p>
+              <ul>
+                <li>Monthly optimization sprints</li>
+                <li>Performance monitoring</li>
+                <li>Continuous improvement</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: CTA -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="cta-box reveal">
+            <p class="eyebrow">Next Step</p>
+            <h2>
+              Lock 20 minutes.<br />
+              <span class="serif">We map your top 3 bottlenecks.</span>
+            </h2>
+            <p>
+              If we can't show clear ROI potential in the first call, we'll tell you directly.
+            </p>
+            <a href="https://cal.com/prince-raymond-paul-zqkent/30min" target="_blank" class="btn">
+              Schedule Call →
+            </a>
+            <p class="trust-line">Usually responds within 24hrs</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: FOOTER -->
+      <section class="slide footer-slide">
+        <div class="slide-inner">
+          <div class="footer-content">
+            <p>Prepared by shiftlab. for Jayden John Jacob / Menorah</p>
+            <p>Confidential Proposal • 2026</p>
+            <p>hello@shiftlab.co</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      document.querySelectorAll(".reveal").forEach((el, index) => {
+        el.style.transitionDelay = `${Math.min(index * 80, 400)}ms`;
+        observer.observe(el);
+      });
+    </script>
+  </body>
+</html>
